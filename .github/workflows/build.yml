@@ -8,6 +8,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile NDS
         run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITARM=/opt/devkitpro/devkitARM
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
           arm-none-eabi-gcc -O2 -march=armv5te -mtune=arm946e-s -mthumb -mthumb-interwork -DARM9 -I$DEVKITPRO/libnds/include -specs=ds_arm9.specs source/main.c -L$DEVKITPRO/libnds/lib -lfat -lnds9 -o dsi-activity-log.elf
           ndstool -c dsi-activity-log.nds -9 dsi-activity-log.elf
       - name: Upload NDS File
