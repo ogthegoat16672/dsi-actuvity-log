@@ -35,7 +35,7 @@ void scanFolderForNDS(const char *path) {
         if (ent->d_name[0] == '.') continue;
         char *ext = strrchr(ent->d_name, '.');
         if (ext && strcasecmp(ext, ".nds") == 0) {
-            if (strcasestr(ent->d_name, "actuvity") || strcasestr(ent->d_name, "activity")) continue;
+            if (strstr(ent->d_name, "actuvity") || strstr(ent->d_name, "activity")) continue;
             char cleanName[32];
             int len = ext - ent->d_name;
             if (len > 31) len = 31;
@@ -64,6 +64,7 @@ void loadGames() {
     }
     // Auto-import any .nds games found on your SD card
     scanFolderForNDS("sd:/roms/nds");
+    scanFolderForNDS("sd:/nds");
     scanFolderForNDS("sd:/");
 
     if (gameCount == 0) {
@@ -108,7 +109,7 @@ void addCustomGame(PrintConsole *bottom) {
     consoleClear();
     iprintf("\x1b[36m=== ADD NEW GAME ===\x1b[39m\n\nType game name below & press Enter:\n> ");
 
-    Keyboard *kbd = keyboardDemoInit();
+    keyboardDemoInit();
     keyboardShow();
     char input[32] = {0};
     scanf("%31[^\n]", input);
@@ -129,7 +130,6 @@ void addCustomGame(PrintConsole *bottom) {
 }
 
 void drawUI(PrintConsole *top, PrintConsole *bottom) {
-    // Top Screen: Styled Ranked Leaderboard
     consoleSelect(top);
     consoleClear();
     int totalMins = 0;
@@ -151,7 +151,6 @@ void drawUI(PrintConsole *top, PrintConsole *bottom) {
         }
     }
 
-    // Bottom Screen: Game Card & Controls
     consoleSelect(bottom);
     consoleClear();
     GameEntry *g = &games[selected];
